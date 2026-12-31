@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Sufiyan — Frontend Developer</title>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono for code elements -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="muhammadsufiyan.css" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#0A0A0C',
+                        surface: '#111114',
+                        surfaceHover: '#16161B',
+                        accent: '#A3E635',
+                        accentGlow: 'rgba(163, 230, 53, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+
+   
+</head>
+<body class="font-sans antialiased selection:bg-accent selection:text-obsidian">
+
+    <!-- Subtle Dot Grid & Ambient Glow Layer -->
+    <div class="fixed inset-0 dot-grid pointer-events-none z-0"></div>
+    <div id="cursor-glow" class="hidden md:block"></div>
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-40 px-4 sm:px-6 lg:px-8 pt-4">
+        <nav class="max-w-6xl mx-auto bg-surface/80 backdrop-blur-xl card-border rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between">
+            <!-- Monogram -->
+            <a href="#" class="text-xl font-extrabold tracking-tight flex items-center gap-1 group">
+                <span>MS</span><span class="text-accent transition-transform duration-300 group-hover:scale-125">.</span>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+                <a href="#about" class="hover:text-white transition-colors">About</a>
+                <a href="#work" class="hover:text-white transition-colors">Work</a>
+                <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+                <a href="#contact" class="hover:text-white transition-colors">Contact</a>
+            </div>
+
+            <!-- Live Karachi Clock Badge + Mobile Menu Button -->
+            <div class="flex items-center gap-3">
+                <div class="hidden sm:flex items-center gap-2 bg-obsidian/80 border border-white/10 rounded-full px-3 py-1.5 text-xs font-mono text-zinc-300">
+                    <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+                    <span>KHI</span>
+                    <span id="live-clock" class="text-white font-semibold">--:--:-- PKT</span>
+                </div>
+
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden max-w-6xl mx-auto mt-2 bg-surface/95 backdrop-blur-xl card-border rounded-2xl p-4 flex flex-col gap-3 text-sm font-medium text-zinc-300">
+            <a href="#about" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-accent transition-colors">About</a>
+            <a href="#work" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-accent transition-colors">Work</a>
+            <a href="#skills" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-accent transition-colors">Skills</a>
+            <a href="#contact" class="mobile-link py-2 px-3 rounded-lg hover:bg-white/5 hover:text-accent transition-colors">Contact</a>
+            <div class="pt-2 border-t border-white/10 flex items-center justify-between text-xs font-mono text-zinc-400 px-3">
+                <span>Karachi, Pakistan</span>
+                <span id="mobile-live-clock" class="text-accent">--:-- PKT</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="min-h-screen flex items-center pt-28 pb-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full">
+                
+                <!-- Left Column: Intro Copy -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Status Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface border border-white/10 text-xs sm:text-sm text-zinc-300">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent"></span>
+                        </span>
+                        <span>Available for freelance &amp; full-time roles • Karachi, PK</span>
+                    </div>
+
+                    <!-- Expressive Headline -->
+                    <div class="space-y-2">
+                        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.05]">
+                            Muhammad <br class="hidden sm:block" />
+                            <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-accent">Sufiyan</span>
+                        </h1>
+                        <div class="text-xl sm:text-2xl lg:text-3xl font-semibold text-zinc-400 h-10 flex items-center">
+                            <span id="rotating-role" class="text-accent font-mono">Frontend Developer</span>
+                            <span class="w-0.5 h-6 sm:h-7 bg-accent ml-1 cursor-blink"></span>
+                        </div>
+                    </div>
+
+                    <!-- Tagline -->
+                    <p class="text-base sm:text-lg text-zinc-400 max-w-xl leading-relaxed">
+                        I craft fast, accessible, and visually striking web interfaces. Turning complex ideas into smooth, responsive digital experiences with modern frontend architecture.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#work" class="inline-flex items-center gap-2 bg-accent hover:bg-lime-300 text-obsidian font-semibold px-6 py-3.5 rounded-xl transition-all duration-200 hover:shadow-[0_0_24px_rgba(163,230,53,0.35)] active:scale-95">
+                            <span>View Selected Work</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </a>
+                        <button onclick="copyEmail()" class="inline-flex items-center gap-2 bg-surface hover:bg-surfaceHover text-white font-medium px-6 py-3.5 rounded-xl card-border transition-all duration-200 active:scale-95">
+                            <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>Copy Email</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Mini Code Editor / Developer Card -->
+                <div class="lg:col-span-5">
+                    <div class="relative group">
+                        <!-- Ambient Glow Behind Card -->
+                        <div class="absolute -inset-1 bg-gradient-to-r from-accent/20 to-emerald-500/10 rounded-3xl blur-xl opacity-60 group-hover:opacity-100 transition duration-500"></div>
+                        
+                        <div class="relative bg-surface/95 backdrop-blur-xl card-border rounded-2xl overflow-hidden shadow-2xl">
+                            <!-- Window Header -->
+                            <div class="flex items-center justify-between px-4 py-3 bg-obsidian/60 border-b border-white/5">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                                    <span class="w-3 h-3 rounded-full bg-accent/80"></span>
+                                </div>
+                                <span class="text-xs font-mono text-zinc-400">profile.config.ts</span>
+                                <span class="text-[10px] font-mono text-accent bg-accent/10 px-2 py-0.5 rounded">TS</span>
+                            </div>
+
+                            <!-- Code Content -->
+                            <div class="p-5 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto">
+                                <div class="text-zinc-500">// Developer Profile</div>
+                                <div><span class="text-purple-400">const</span> <span class="text-blue-300">developer</span> <span class="text-zinc-400">=</span> <span class="text-zinc-300">{</span></div>
+                                <div class="pl-4">
+                                    <span class="text-zinc-300">name:</span> <span class="text-accent">'Muhammad Sufiyan'</span>,
+                                </div>
+                                <div class="pl-4">
+                                    <span class="text-zinc-300">role:</span> <span class="text-accent">'Frontend Developer'</span>,
+                                </div>
+                                <div class="pl-4">
+                                    <span class="text-zinc-300">location:</span> <span class="text-accent">'Karachi, Pakistan'</span>,
+                                </div>
+                                <div class="pl-4">
+                                    <span class="text-zinc-300">email:</span> <span class="text-amber-300">'sufiyan.best2008@gmail.com'</span>,
+                                </div>
+                                <div class="pl-4">
+                                    <span class="text-zinc-300">stack:</span> <span class="text-zinc-300">[</span>
+                                </div>
+                                <div class="pl-8 text-accent">
+                                    'React', 'Next.js', 'TypeScript', 'Tailwind'
+                                </div>
+                                <div class="pl-4"><span class="text-zinc-300">],</span></div>
+                                <div class="pl-4">
+                                    <span class="text-zinc-300">openToWork:</span> <span class="text-emerald-400">true</span>,
+                                </div>
+                                <div><span class="text-zinc-300">};</span></div>
+                            </div>
+
+                            <!-- Card Footer Status -->
+                            <div class="px-5 py-3 bg-obsidian/50 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-zinc-500">
+                                <span>UTF-8 • 2 Spaces</span>
+                                <span class="text-accent flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
+                                    Ready to build
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 2. ABOUT SECTION (Bento Grid Layout) -->
+        <section id="about" class="py-20 reveal">
+            <div class="mb-10">
+                <p class="text-xs font-mono uppercase tracking-widest text-accent mb-2">01 / About</p>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Engineering interfaces with precision.</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Bio Card (Spans 2 columns on desktop) -->
+                <div class="md:col-span-2 bg-surface card-border rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-semibold text-white mb-4">Passionate about modern frontend craft</h3>
+                        <p class="text-zinc-400 leading-relaxed mb-4">
+                            I'm Muhammad Sufiyan, a frontend developer based in Karachi, Pakistan. I specialize in building clean, scalable, and responsive web applications that feel effortless to use. 
+                        </p>
+                        <p class="text-zinc-400 leading-relaxed">
+                            From pixel-perfect UI implementation to smooth micro-interactions and performance optimization, I bridge the gap between design and engineering to deliver memorable digital products.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-5 border-t border-white/5 flex flex-wrap gap-3 text-xs font-mono text-zinc-300">
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/5">Clean Code</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/5">Responsive First</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/5">60fps Animations</span>
+                    </div>
+                </div>
+
+                <!-- Location Card -->
+                <div class="bg-surface card-border rounded-2xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-6 -top-6 w-28 h-28 bg-accent/10 rounded-full blur-2xl"></div>
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-obsidian border border-white/10 flex items-center justify-center text-accent mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            </svg>
+                        </div>
+                        <p class="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-1">Based In</p>
+                        <h3 class="text-2xl font-bold text-white">Karachi, Pakistan</h3>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/5 font-mono text-xs text-zinc-400 flex items-center justify-between">
+                        <span>24.8607° N, 67.0011° E</span>
+                        <span class="text-accent">PKT (UTC+5)</span>
+                    </div>
+                </div>
+
+                <!-- Core Focus Card -->
+                <div class="bg-surface card-border rounded-2xl p-6 sm:p-8">
+                    <p class="text-xs font-mono uppercase tracking-wider text-zinc-500 mb-2">Primary Focus</p>
+                    <h3 class="text-lg font-semibold text-white mb-4">Modern Web Stack</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 rounded-full bg-accent/10 text-accent border border-accent/20 text-xs font-medium">React</span>
+                        <span class="px-3 py-1 rounded-full bg-white/5 text-zinc-200 border border-white/10 text-xs font-medium">Next.js</span>
+                        <span class="px-3 py-1 rounded-full bg-white/5 text-zinc-200 border border-white/10 text-xs font-medium">TypeScript</span>
+                        <span class="px-3 py-1 rounded-full bg-white/5 text-zinc-200 border border-white/10 text-xs font-medium">Tailwind CSS</span>
+                    </div>
+                </div>
+
+                <!-- Availability Card -->
+                <div class="md:col-span-2 bg-gradient-to-br from-surface to-obsidian card-border rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                    <div>
+                        <div class="flex items-center gap-2 text-accent text-xs font-mono uppercase tracking-wider mb-2">
+                            <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+                            Open for Opportunities
+                        </div>
+                        <h3 class="text-xl sm:text-2xl font-bold text-white">Remote &amp; Local Collaborations</h3>
+                        <p class="text-zinc-400 text-sm mt-1">Available for freelance projects, agency partnerships, and full-time frontend roles.</p>
+                    </div>
+                    <a href="#contact" class="shrink-0 inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-accent hover:text-obsidian text-white font-semibold px-5 py-3 rounded-xl transition-all duration-200 text-sm">
+                        Let's Talk
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SELECTED WORK / PROJECTS SECTION -->
+        <section id="work" class="py-20 reveal">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <p class="text-xs font-mono uppercase tracking-widest text-accent mb-2">02 / Selected Work</p>
+                    <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Featured Projects</h2>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="flex flex-wrap gap-2 bg-surface p-1.5 rounded-xl card-border" id="project-filters">
+                    <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs font-semibold transition-all bg-accent text-obsidian">All</button>
+                    <button data-filter="web-apps" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all text-zinc-400 hover:text-white">Web Apps</button>
+                    <button data-filter="ui-ux" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all text-zinc-400 hover:text-white">UI/UX</button>
+                    <button data-filter="experiments" class="filter-btn px-4 py-2 rounded-lg text-xs font-semibold transition-all text-zinc-400 hover:text-white">Experiments</button>
+                </div>
+            </div>
+
+            <!-- Projects Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="projects-grid">
+
+                <!-- Project 1 -->
+                <article class="project-card group bg-surface card-border rounded-2xl overflow-hidden cursor-pointer flex flex-col" data-category="web-apps" onclick="openProjectModal(0)">
+                    <!-- CSS-Drawn Abstract UI Preview -->
+                    <div class="h-56 bg-obsidian relative overflow-hidden p-5 flex items-center justify-center border-b border-white/5">
+                        <div class="w-full h-full bg-surface rounded-xl border border-white/10 p-3 flex flex-col gap-2.5 transition-transform duration-500 group-hover:scale-[1.03]">
+                            <div class="flex items-center justify-between">
+                                <div class="flex gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-zinc-700"></span>
+                                    <span class="w-2 h-2 rounded-full bg-zinc-700"></span>
+                                </div>
+                                <div class="w-16 h-2 rounded-full bg-accent/30"></div>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 flex-1">
+                                <div class="bg-obsidian/80 rounded-lg border border-white/5 p-2 flex flex-col justify-between">
+                                    <div class="w-6 h-1.5 rounded bg-zinc-700"></div>
+                                    <div class="w-full h-8 rounded bg-accent/20"></div>
+                                </div>
+                                <div class="col-span-2 bg-obsidian/80 rounded-lg border border-white/5 p-2 flex flex-col justify-end gap-1.5">
+                                    <div class="w-full flex items-end gap-1.5 h-16">
+                                        <div class="flex-1 bg-zinc-800 rounded-t h-[40%]"></div>
+                                        <div class="flex-1 bg-zinc-800 rounded-t h-[65%]"></div>
+                                        <div class="flex-1 bg-accent/60 rounded-t h-[90%]"></div>
+                                        <div class="flex-1 bg-zinc-800 rounded-t h-[55%]"></div>
+                                        <div class="flex-1 bg-accent rounded-t h-[100%]"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-white group-hover:text-accent transition-colors">PulseMetrics Dashboard</h3>
+                                <span class="text-xs font-mono text-zinc-500">Web App</span>
+                            </div>
+                            <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                                Real-time SaaS analytics dashboard with customizable widgets, dark-mode theming, and interactive data visualizations.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-white/5">
+                            <div class="flex flex-wrap gap-2 text-[11px] font-mono text-zinc-300">
+                                <span class="px-2 py-1 rounded bg-obsidian border border-white/5">React</span>
+                                <span class="px-2 py-1 rounded bg-obsidian border border-white/5">TypeScript</span>
+                                <span class="px-2 py-1 rounded bg-obsidian border border-white/5">Tailwind</span>
+                            </div>
+                            <span class="text-accent text-xs font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                Details →
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="project-card group bg-surface card-border rounded-2xl overflow-hidden cursor-pointer flex flex-col" data-category="ui-ux" onclick="openProjectModal(1)">
+                    <!-- CSS-Drawn Abstract UI Preview -->
+                    <div class="h-56 bg-obsidian relative overflow-hidden p-5 flex items-center justify-center border-b border-white/5">
+                        <div class="w-4/5 h-full bg-gradient-to-br from-zinc-900 to-surface rounded-xl border border-white/10 p-4 flex flex-col justify-between transition-transform duration-500 group-hover:scale-[1.03] group-hover:-rotate-1">
+                            <div class="flex justify-between items-center">
+                                <div class="w-14 h-2.5 rounded-full bg-white/20"></div>
+                                <div class="w-6 h-6 rounded-full bg-accent/20 border border-accent/40"></div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="w-3/4 h-4 rounded bg-white/90"></div>
+                                <div class="w-1/2 h-2.5 rounded bg-zinc-600"></div>
+                            </div>
+                            <div class="flex gap-2">
+                                <div class="w-20 h-6 rounded-lg bg-accent"></div>
+                                <div class="w-16 h-6 rounded-lg bg-white/10"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-white group-hover:text-accent transition-colors">Kinetix Design System</h3>
+                                <span class="text-xs font-mono text-zinc-500">UI/UX</span>
+                            </div>
+                            <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                                A scalable, accessible component library and design token architecture built for fast-moving product teams.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-white/5">
+                            <div class="flex flex-wrap gap-2 text-[11px] font-mono text-zinc-300">
+                                <span class="px-2 py-1 rounded bg-obsidian border border-white/5">Next.js</span>
+                                <span class="px-2 py-1 rounded bg-obsidian border border-white/5">Radix UI</span>
+                                <span class="px-2 py-1 rounded bg-obsidian border border-white/5">CSS</span>
+                            </div>
+                            <span class="text-accent text-xs font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                Details →
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="project-card group bg-surface card-border rounded-2xl overflow-hidden cursor-pointer flex flex-col" data-category="web-apps" onclick="openProjectModal(2)">
+                    <!-- CSS-Drawn Abstract UI Preview -->
+                    <div class="h-56 bg-obsidian relative overflow-hidden p-5 flex items-center justify-center border-b border-white/5">
+                        <div class="w-full h-full grid grid-cols-2 gap-3 transition-transform duration-500 group-hover:scale-[1.03]">
+                            <div class="bg-surface rounded-xl border border-white/10 p-3 flex flex-col justify-between">
+                                <div class="w-full h-20 rounded-lg bg-gradient-to-tr from-zinc-800 to-zinc-700"></div>
+                                <div class="space-y-1.5">
+                                    <div class="w-2/3 h-2 rounded bg-zinc-400"></div>
+                                    <div class="w-1/3 h-2 rounded bg-accent"></div>
+                                </div>
+                            </div>
+                            <div class="bg-surface rounded-xl border border-white/10 p-3 flex flex-col justify-between">
+                                <div class="w-full h-20 rounded-lg bg-gradient-to-tr from-emerald-950 to-accent/30"></div>
+                                <div class="space-y-1.5">
+                                    <div class="w-3/4 h-2 rounded bg-zinc-400"></div>
+                                    <div class="w-1/2 h-2 rounded bg-accent"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-white group-hover:text-accent transition-colors">Verve E-Commerce</h3>
+                                <span class="text-xs font-mono text-zinc-500">Web App</span>
+                            </div>
+                            <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                                Minimalist headless storefront featuring instant product filtering, slide-out cart drawer, and seamless mobile checkout.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-white/5">
+                            <div class="flex flex-wrap gap-2 text-[11px] font-mono text-zinc-300">
+                                <span class="px-2 py-1 rounded bg-obsidian border border-white/5">Next.js</span>
+                                <span class="px-2 py-1 rounded bg-obsidian border border-white/5">Tailwind</span>
+                                <span class="px-2 py-1 rounded bg-obsidian border border-white/5">Zustand</span>
+                            </div>
+                            <span class="text-accent text-xs font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                Details →
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 4 -->
+                <article class="project-card group bg-surface card-border rounded-2xl overflow-hidden cursor-pointer flex flex-col" data-category="experiments" onclick="openProjectModal(3)">
+                    <!-- CSS-Drawn Abstract UI Preview -->
+                    <div class="h-56 bg-obsidian relative overflow-hidden p-5 flex items-center justify-center border-b border-white/5">
+                        <div class="relative w-32 h-32 flex items-center justify-center transition-transform duration-700 group-hover:rotate-45">
+                            <div class="absolute inset-0 rounded-full border-2 border-dashed border-accent/40"></div>
+                            <div class="absolute inset-4 rounded-full border border-white/20"></div>
+                            <div class="w-12 h-12 rounded-2xl bg-accent/20 border border-accent shadow-[0_0_30px_rgba(163,230,53,0.4)]"></div>
+                        </div>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <h3 class="text-xl font-bold text-white group-hover:text-accent transition-colors">ShaderLab Micro-UI</h3>
+                                <span class="text-xs font-mono text-zinc-500">Experiment</span>
+                            </div>
+                            <p class="text-sm text-zinc-400 leading-relaxed mb-4">
+                                Interactive playground exploring smooth spring physics, magnetic buttons, and generative CSS/Canvas motion patterns.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-white/5">
+                            <div class="flex flex-wrap gap-2 text-[11px] font-mono text-zinc-300">
+                                <span class="px-2 py-1 rounded bg-obsidian border border-white/5">JavaScript</span>
+                                <span class="px-2 py-1 rounded bg-obsidian border border-white/5">Canvas</span>
+                                <span class="px-2 py-1 rounded bg-obsidian border border-white/5">Motion</span>
+                            </div>
+                            <span class="text-accent text-xs font-semibold flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                Details →
+                            </span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 4. SKILLS & TECH STACK SECTION -->
+        <section id="skills" class="py-20 reveal">
+            <div class="mb-10">
+                <p class="text-xs font-mono uppercase tracking-widest text-accent mb-2">03 / Capabilities</p>
+                <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Skills &amp; Tech Stack</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Languages -->
+                <div class="bg-surface card-border rounded-2xl p-6">
+                    <h3 class="text-sm font-mono uppercase tracking-wider text-accent mb-4">Languages</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/5 text-sm text-zinc-200 hover:border-accent/50 hover:text-accent transition-colors">JavaScript (ES6+)</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/5 text-sm text-zinc-200 hover:border-accent/50 hover:text-accent transition-colors">TypeScript</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/5 text-sm text-zinc-200 hover:border-accent/50 hover:text-accent transition-colors">HTML5</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/5 text-sm text-zinc-200 hover:border-accent/50 hover:text-accent transition-colors">CSS3</span>
+                    </div>
+                </div>
+
+                <!-- Frameworks -->
+                <div class="bg-surface card-border rounded-2xl p-6">
+                    <h3 class="text-sm font-mono uppercase tracking-wider text-accent mb-4">Frameworks</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/5 text-sm text-zinc-200 hover:border-accent/50 hover:text-accent transition-colors">React</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/5 text-sm text-zinc-200 hover:border-accent/50 hover:text-accent transition-colors">Next.js</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/5 text-sm text-zinc-200 hover:border-accent/50 hover:text-accent transition-colors">Vite</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/5 text-sm text-zinc-200 hover:border-accent/50 hover:text-accent transition-colors">Redux / Zustand</span>
+                    </div>
+                </div>
+
+                <!-- Styling & Motion -->
+                <div class="bg-surface card-border rounded-2xl p-6">
+                    <h3 class="text-sm font-mono uppercase tracking-wider text-accent mb-4">Styling &amp; Motion</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/5 text-sm text-zinc-200 hover:border-accent/50 hover:text-accent transition-colors">Tailwind CSS</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/5 text-sm text-zinc-200 hover:border-accent/50 hover:text-accent transition-colors">Framer Motion</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/5 text-sm text-zinc-200 hover:border-accent/50 hover:text-accent transition-colors">SASS / SCSS</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/5 text-sm text-zinc-200 hover:border-accent/50 hover:text-accent transition-colors">Responsive UI</span>
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div class="bg-surface card-border rounded-2xl p-6">
+                    <h3 class="text-sm font-mono uppercase tracking-wider text-accent mb-4">Tools &amp; Workflow</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/5 text-sm text-zinc-200 hover:border-accent/50 hover:text-accent transition-colors">Git &amp; GitHub</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/5 text-sm text-zinc-200 hover:border-accent/50 hover:text-accent transition-colors">Figma</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/5 text-sm text-zinc-200 hover:border-accent/50 hover:text-accent transition-colors">REST APIs</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-obsidian border border-white/5 text-sm text-zinc-200 hover:border-accent/50 hover:text-accent transition-colors">Vercel</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CONTACT SECTION -->
+        <section id="contact" class="py-20 reveal">
+            <div class="bg-surface card-border rounded-3xl p-6 sm:p-10 lg:p-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    
+                    <!-- Direct Email Showcase -->
+                    <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+                        <div>
+                            <p class="text-xs font-mono uppercase tracking-widest text-accent mb-2">04 / Contact</p>
+                            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-white mb-4">Let's build something remarkable.</h2>
+                            <p class="text-zinc-400 leading-relaxed">
+                                Have a project in mind, a frontend role to fill, or just want to say hello? Drop a message or reach out directly via email.
+                            </p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="bg-obsidian border border-white/10 rounded-2xl p-4 flex items-center justify-between gap-3">
+                                <div class="truncate">
+                                    <p class="text-[11px] font-mono text-zinc-500 uppercase">Email</p>
+                                    <a href="mailto:sufiyan.best2008@gmail.com" class="text-sm sm:text-base font-medium text-white hover:text-accent transition-colors">
+                                        sufiyan.best2008@gmail.com
+                                    </a>
+                                </div>
+                                <button onclick="copyEmail()" class="shrink-0 p-2.5 rounded-xl bg-surface hover:bg-accent hover:text-obsidian text-zinc-300 transition-colors" aria-label="Copy email">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Contact Form -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" class="space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="name" class="block text-xs font-mono text-zinc-400 mb-1.5">Name</label>
+                                    <input type="text" id="name" required placeholder="Your name" class="w-full bg-obsidian border border-white/10 focus:border-accent rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-colors">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-mono text-zinc-400 mb-1.5">Email</label>
+                                    <input type="email" id="email" required placeholder="you@example.com" class="w-full bg-obsidian border border-white/10 focus:border-accent rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-colors">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-xs font-mono text-zinc-400 mb-1.5">Message</label>
+                                <textarea id="message" rows="4" required placeholder="Tell me about your project..." class="w-full bg-obsidian border border-white/10 focus:border-accent rounded-xl px-4 py-3 text-sm text-white placeholder-zinc-600 outline-none transition-colors resize-none"></textarea>
+                            </div>
+                            <button type="submit" id="submit-btn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent hover:bg-lime-300 text-obsidian font-semibold px-7 py-3.5 rounded-xl transition-all duration-200 active:scale-95">
+                                <span>Send Message</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                                </svg>
+                            </button>
+                            <div id="form-success" class="hidden p-4 rounded-xl bg-accent/10 border border-accent/30 text-accent text-sm font-medium">
+                                Message sent! Thanks for reaching out — I'll get back to you soon.
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/5 mt-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-500">
+            <p>© <span id="year"></span> Muhammad Sufiyan. Built in Karachi, Pakistan.</p>
+            
+            <div class="flex items-center gap-6">
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">GitHub</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">LinkedIn</a>
+                <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition-colors">X / Twitter</a>
+                <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="text-zinc-300 hover:text-accent transition-colors font-mono text-xs flex items-center gap-1">
+                    TOP ↑
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Details Modal -->
+    <div id="project-modal" class="modal-backdrop fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeProjectModal(event)">
+        <div class="modal-content bg-surface card-border rounded-2xl max-w-lg w-full p-6 sm:p-8 relative" onclick="event.stopPropagation()">
+            <button onclick="closeProjectModal()" aria-label="Close modal" class="absolute top-4 right-4 p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/5 transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <span id="modal-category" class="text-xs font-mono uppercase tracking-wider text-accent"></span>
+            <h3 id="modal-title" class="text-2xl font-bold text-white mt-1 mb-3"></h3>
+            <p id="modal-desc" class="text-zinc-400 text-sm leading-relaxed mb-5"></p>
+            <div id="modal-tags" class="flex flex-wrap gap-2 mb-6"></div>
+            <div class="flex flex-wrap gap-3 pt-4 border-t border-white/10">
+                <a href="#contact" onclick="closeProjectModal()" class="inline-flex items-center gap-2 bg-accent hover:bg-lime-300 text-obsidian font-semibold px-5 py-2.5 rounded-xl text-sm transition-colors">
+                    Live Preview
+                </a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-obsidian hover:bg-white/5 text-white border border-white/10 font-medium px-5 py-2.5 rounded-xl text-sm transition-colors">
+                    Source Code
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-accent text-obsidian font-semibold text-sm px-5 py-3 rounded-xl shadow-2xl flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span id="toast-message">Email copied to clipboard!</span>
+    </div>
+
+    <script>
+        // --- 1. Live Karachi (PKT) Clock ---
+        function updateClock() {
+            try {
+                const now = new Date();
+                const options = {
+                    timeZone: 'Asia/Karachi',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: false
+                };
+                const timeString = new Intl.DateTimeFormat('en-GB', options).format(now);
+                const clockEl = document.getElementById('live-clock');
+                const mobileClockEl = document.getElementById('mobile-live-clock');
+                if (clockEl) clockEl.textContent = `${timeString} PKT`;
+                if (mobileClockEl) mobileClockEl.textContent = `${timeString.slice(0, 5)} PKT`;
+            } catch (e) {
+                console.error('Clock update error:', e);
+            }
+        }
+        updateClock();
+        setInterval(updateClock, 1000);
+
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // --- 2. Cursor Tracking Glow ---
+        const glow = document.getElementById('cursor-glow');
+        window.addEventListener('mousemove', (e) => {
+            if (glow) {
+                glow.style.left = `${e.clientX}px`;
+                glow.style.top = `${e.clientY}px`;
+            }
+        });
+
+        // --- 3. Mobile Menu Toggle ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // --- 4. Rotating Subtitle Typewriter ---
+        const roles = ['Frontend Developer', 'UI/UX Engineer', 'Creative Coder'];
+        let roleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const roleEl = document.getElementById('rotating-role');
+
+        function typeEffect() {
+            const currentRole = roles[roleIndex];
+            if (isDeleting) {
+                charIndex--;
+                roleEl.textContent = currentRole.substring(0, charIndex);
+            } else {
+                charIndex++;
+                roleEl.textContent = currentRole.substring(0, charIndex);
+            }
+
+            let speed = isDeleting ? 50 : 95;
+            if (!isDeleting && charIndex === currentRole.length) {
+                speed = 1800; // Pause at end
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                roleIndex = (roleIndex + 1) % roles.length;
+                speed = 400;
+            }
+            setTimeout(typeEffect, speed);
+        }
+        setTimeout(typeEffect, 1200);
+
+        // --- 5. Copy Email to Clipboard + Toast ---
+        function copyEmail() {
+            const email = 'sufiyan.best2008@gmail.com';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('Copied: ' + email);
+            } catch (err) {
+                showToast('Could not copy automatically.');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2800);
+        }
+
+        // --- 6. Scroll Reveal Animation (IntersectionObserver) ---
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // --- 7. Project Filtering ---
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button style
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-accent', 'text-obsidian');
+                    b.classList.add('text-zinc-400', 'hover:text-white');
+                });
+                btn.classList.add('bg-accent', 'text-obsidian');
+                btn.classList.remove('text-zinc-400', 'hover:text-white');
+
+                const filter = btn.getAttribute('data-filter');
+                projectCards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    if (filter === 'all' || category === filter) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // --- 8. Project Modal Data & Logic ---
+        const projectsData = [
+            {
+                category: 'Web App',
+                title: 'PulseMetrics Dashboard',
+                desc: 'A comprehensive SaaS analytics interface built for speed and clarity. Includes interactive revenue charts, responsive sidebar navigation, dark-mode optimized typography, and reusable dashboard widgets designed for modern product teams.',
+                tags: ['React', 'TypeScript', 'Tailwind CSS', 'Charts']
+            },
+            {
+                category: 'UI/UX',
+                title: 'Kinetix Design System',
+                desc: 'An accessible, token-driven UI component library built with strict contrast ratios, keyboard navigation support, and modular CSS architecture. Streamlines frontend development across multiple web products.',
+                tags: ['Next.js', 'Radix UI', 'Design Tokens', 'Accessibility']
+            },
+            {
+                category: 'Web App',
+                title: 'Verve E-Commerce',
+                desc: 'A fast, headless e-commerce storefront featuring smooth page transitions, instant category filtering, a slide-out cart drawer with state persistence, and a frictionless mobile-first checkout flow.',
+                tags: ['Next.js', 'Tailwind CSS', 'Zustand', 'REST API']
+            },
+            {
+                category: 'Experiment',
+                title: 'ShaderLab Micro-UI',
+                desc: 'A creative coding playground exploring tactile micro-interactions, magnetic hover states, smooth spring animations, and lightweight generative canvas visuals that run effortlessly at 60fps.',
+                tags: ['JavaScript', 'HTML5 Canvas', 'CSS Motion', 'UI Craft']
+            }
+        ];
+
+        function openProjectModal(index) {
+            const data = projectsData[index];
+            document.getElementById('modal-category').textContent = data.category;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-desc').textContent = data.desc;
+            
+            const tagsContainer = document.getElementById('modal-tags');
+            tagsContainer.innerHTML = data.tags
+                .map(tag => `<span class="px-2.5 py-1 rounded-lg bg-obsidian border border-white/10 text-xs font-mono text-zinc-300">${tag}</span>`)
+                .join('');
+
+            document.getElementById('project-modal').classList.add('open');
+        }
+
+        function closeProjectModal() {
+            document.getElementById('project-modal').classList.remove('open');
+        }
+
+        // --- 9. Simulated Contact Form Submission ---
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            const successMsg = document.getElementById('form-success');
+
+            btn.disabled = true;
+            btn.classList.add('opacity-70');
+            btn.querySelector('span').textContent = 'Sending...';
+
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.classList.remove('opacity-70');
+                btn.querySelector('span').textContent = 'Send Message';
+                successMsg.classList.remove('hidden');
+                this.reset();
+                showToast('Message sent successfully!');
+
+                setTimeout(() => {
+                    successMsg.classList.add('hidden');
+                }, 5000);
+            }, 900);
+        });
+    </script>
+</body>
+</html>
